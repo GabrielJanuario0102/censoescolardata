@@ -9,17 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent
 ARQUIVO_CSV = BASE_DIR / "Tabela_Curso_Tecnico_2025_V2.csv"
 TAMANHO_PAGINA = 10000
 
-DB_HOST = "localhost"
-DB_NAME = "censoescolar"
-DB_USER = "postgres"
-DB_PASSWORD = "123456"
-DB_PORT = "5435"
-
-ESTADOS = [
-    "AL", "BA", "CE", "MA", "PB",
-    "PE", "PI", "RN", "SE",
-    "ES", "MG", "RJ", "SP",
-]
+from config import DB_HOST, DB_NAME, DB_USER, DB_PASSWORD, DB_PORT, ESTADOS
 
 MAPEAMENTO_CURSO = {
     "CO_CURSO_EDUC_PROFISSIONAL": "co_curso_educ_profissional",
@@ -171,8 +161,6 @@ def importar_csv():
                     pagina[coluna], errors="raise"
                 ).astype("Int64")
 
-            # Não transforma matrículas desconhecidas em zero.
-            # Campos de quantidade vazios serão armazenados como SQL NULL.
             antes = len(pagina)
             pagina = pagina.dropna(subset=[
                 "co_entidade", "nu_ano_censo",

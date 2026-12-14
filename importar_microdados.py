@@ -13,16 +13,7 @@ ARQUIVO_CSV = BASE_DIR / "Tabela_Matricula_2025_V2.csv"
 # Paginação
 TAMANHO_PAGINA = 10000
 
-DB_HOST = "localhost"
-DB_NAME = "censoescolar"
-DB_USER = "postgres"
-DB_PASSWORD = "123456"
-DB_PORT = "5435"
-ESTADOS = [
-    "AL", "BA", "CE", "MA", "PB",
-    "PE", "PI", "RN", "SE",
-    "ES", "MG", "RJ", "SP",
-]
+from config import DB_HOST, DB_NAME, DB_USER, DB_PASSWORD, DB_PORT, ESTADOS
 
 MAPEAMENTO = {
     "NO_ENTIDADE": "no_entidade",
@@ -204,7 +195,7 @@ def importar_csv():
                 ).astype("Int64")
 
             # Seleciona as colunas na ordem correta
-            pagina = pagina[COLUNAS_BANCO]
+            pagina = pagina[COLUNAS_BANCO].drop_duplicates(subset=["co_entidade"], keep="last")
 
             # Substitui valores ausentes por None (SQL NULL)
             pagina = pagina.astype(object).where(
